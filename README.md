@@ -126,19 +126,21 @@ Open:
 Then:
 
 1. Enter URL or paste text.
-2. Click `Analyze`.
-3. View:
+2. Optionally add `Custom AI instruction` (for example: "Focus on pricing risks and keep summary concise").
+3. Click `Analyze`.
+4. View:
    - Processing type (static/dynamic/text-input)
    - Summary
    - Sentiment
    - Keywords
-4. Use sidebar for history and delete actions.
-5. Use `Fetch by Analysis ID` to retrieve one result.
+5. Use sidebar for history and delete actions.
+6. Use `Fetch by Analysis ID` to retrieve one result.
 
 ## API Endpoints
 
 1. `POST /analyze-content/`
    - Body: `{"url":"..."}` or `{"text":"..."}`
+   - Optional custom instruction: `{"custom_instruction":"Focus on key risks and keep summary under 5 lines"}`
    - Response includes: `id`, `summary`, `keywords`, `sentiment`, `scraper_used`
 
 2. `GET /analysis/`
@@ -149,6 +151,48 @@ Then:
 
 4. `DELETE /analysis/{analysis_id}/`
    - Deletes an analysis record
+
+## API Usage Examples
+
+Base URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+1. Analyze from URL
+
+```bash
+curl -X POST "http://127.0.0.1:8000/analyze-content/" \
+  -H "Content-Type: application/json" \
+  -d "{\"url\":\"https://example.com\"}"
+```
+
+2. Analyze from text with custom instruction
+
+```bash
+curl -X POST "http://127.0.0.1:8000/analyze-content/" \
+  -H "Content-Type: application/json" \
+  -d "{\"text\":\"Your content here\",\"custom_instruction\":\"Focus on risks and keep summary concise\"}"
+```
+
+3. List recent analyses
+
+```bash
+curl -X GET "http://127.0.0.1:8000/analysis/"
+```
+
+4. Get analysis by id
+
+```bash
+curl -X GET "http://127.0.0.1:8000/analysis/ANALYSIS_ID/"
+```
+
+5. Delete analysis by id
+
+```bash
+curl -X DELETE "http://127.0.0.1:8000/analysis/ANALYSIS_ID/"
+```
 
 ## Database Model
 
